@@ -162,25 +162,25 @@ These guidelines are working if:
 
 Apply these role overrides only in Codex. Other runtimes use their own model configuration.
 
-User rule (2026-10-30): effort caps per model. GPT-6 Astra (gpt-6-astra) never runs above low effort; GPT-6.1 Sol (gpt-6.1-sol) never runs above medium effort; GPT-6.1 Terra (gpt-6.1-terra) never runs above high effort; GPT-6 Luna (gpt-6-luna) never runs above xhigh effort. These are ceilings, not targets: pick the effort the job needs as usual (session level, role @level, poteto-mode's raise or lower), and only if that lands above the model's cap, drop it to the cap. Never raise effort toward the cap. Apply the cap after all task effort adjustments, before dispatching.
+User rule (2026-10-30): effort caps per model. GPT-6.2 Astra (gpt-6.2-astra) never runs above low effort; GPT-6.2 Sol (gpt-6.2-sol) never runs above medium effort; GPT-6.1 Terra (gpt-6.1-terra) never runs above high effort; GPT-6 Luna (gpt-6-luna) never runs above xhigh effort. These are ceilings, not targets: pick the effort the job needs as usual (session level, role @level, poteto-mode's raise or lower), and only if that lands above the model's cap, drop it to the cap. Never raise effort toward the cap. Apply the cap after all task effort adjustments, before dispatching.
 
 feature, refactoring: gpt-6.1-terra
-bug-fix: gpt-6.1-sol
-perf-issue: gpt-6.1-sol
-hillclimb: gpt-6.1-sol
-judgment and prose: gpt-6.1-sol
-strongest judgment: gpt-6-astra
-how explorer: gpt-6.1-sol
-how explainer: gpt-6.1-sol
-why investigators: gpt-6.1-sol
-why synthesizer: gpt-6.1-sol
-reflect tooling: gpt-6.1-sol
-reflect judgment, divergent, synthesizer: gpt-6.1-sol
-arena runners: gpt-6.1-sol, gpt-6-astra, gpt-6.1-terra, gpt-6-luna
-arena cross-judge pool: gpt-6.1-sol, gpt-6-astra, gpt-6.1-terra, gpt-6-luna
-swarm workers: gpt-6.1-sol
-architect runners: gpt-6.1-sol, gpt-6-astra, gpt-6.1-terra, gpt-6-luna
-interrogate reviewers: gpt-6.1-sol, gpt-6-astra, gpt-6.1-terra, gpt-6-luna
+bug-fix: gpt-6.2-sol
+perf-issue: gpt-6.2-sol
+hillclimb: gpt-6.2-sol
+judgment and prose: gpt-6.2-sol
+strongest judgment: gpt-6.2-astra
+how explorer: gpt-6.2-sol
+how explainer: gpt-6.2-sol
+why investigators: gpt-6.2-sol
+why synthesizer: gpt-6.2-sol
+reflect tooling: gpt-6.2-sol
+reflect judgment, divergent, synthesizer: gpt-6.2-sol
+arena runners: gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna
+arena cross-judge pool: gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna
+swarm workers: gpt-6.2-sol
+architect runners: gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna
+interrogate reviewers: gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna
 
 default effort: session
 <!-- pstack-codex-models:end -->
