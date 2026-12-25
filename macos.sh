@@ -5,13 +5,10 @@ set -euo pipefail
 
 
 # Typing
-# Faster than the System Settings sliders allow (they stop at 2 and 15).
-# Moving either slider in System Settings overwrites these.
-defaults write NSGlobalDomain KeyRepeat -int 1
-defaults write NSGlobalDomain InitialKeyRepeat -int 10
-# macOS 27 keeps the values in use here, in seconds (1 tick = 1/60s)
-defaults write com.apple.Accessibility KeyRepeatInterval -float 0.01666667 || echo "Could not set the key repeat speed."
-defaults write com.apple.Accessibility KeyRepeatDelay -float 0.16666667 || echo "Could not set the key repeat delay."
+# Key repeat, in seconds. The fastest the System Settings sliders allow.
+# macOS 27 uses these instead of KeyRepeat and InitialKeyRepeat.
+defaults write com.apple.Accessibility KeyRepeatInterval -float 0.03333333 || echo "Could not set the key repeat speed."
+defaults write com.apple.Accessibility KeyRepeatDelay -float 0.25 || echo "Could not set the key repeat delay."
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
 defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false

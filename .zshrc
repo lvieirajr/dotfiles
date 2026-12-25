@@ -9,15 +9,9 @@ FPATH="$HOMEBREW_PREFIX/share/zsh-completions:$FPATH"
 ZSH_THEME=""  # Starship draws the prompt
 
 
-# Zsh plugins
-plugins=(common-aliases macos)
-
-
 # Oh My Zsh
 source "$ZSH/oh-my-zsh.sh"
 SAVEHIST=50000  # Oh My Zsh saves only 10000
-unalias cp mv rm  # common-aliases makes these ask for confirmation, which hangs scripts and agents
-unalias fd  # common-aliases hides the fd tool behind a find shortcut
 
 
 # Fuzzy search (Ctrl+R history, Ctrl+T files, Option+C folders)
@@ -30,11 +24,17 @@ source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.z
 
 
 # Mise en place shell environment
-eval "$(~/.local/bin/mise activate zsh)"
+eval "$(~/.local/bin/mise activate zsh)"  # Also completes the tools Mise installs
+eval "$(~/.local/bin/mise completion zsh)"
 
 
 # Prompt
 eval "$(starship init zsh)"
+
+
+# AWS Tab completion
+autoload -Uz bashcompinit && bashcompinit
+complete -C aws_completer aws
 
 
 # Lock computer and activate ScreenSaver

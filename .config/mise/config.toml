@@ -9,6 +9,10 @@ python = "3.15"
 usage = "latest"
 uv = "latest"
 
+# Tab completions. Only for tools Mise can't already complete on its own.
+[completions]
+bun = { run = "bun completions", env = { SHELL = "zsh" }, shells = ["zsh"] }
+
 [settings]
 activate_aggressive = true
 env_shell_expand = true
