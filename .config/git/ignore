@@ -1,0 +1,24 @@
+# Only personal and machine-specific files belong here.
+# Build output, dependencies, etc. belong in each project's own .gitignore.
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Editors
+.idea
+*.swp
+
+# Local overrides
+**/.claude/settings.local.json
+CLAUDE.local.md
+mise.local.toml
+.mise.local.toml
+
+# Safety net against committing secrets (projects should ignore this too)
+.env

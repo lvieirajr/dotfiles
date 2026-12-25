@@ -1,0 +1,3 @@
+# Only diff display belongs here. Line endings, etc. belong in each project's own .gitattributes.
+*.md   diff=markdown
+*.mdx  diff=markdown
