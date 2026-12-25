@@ -188,6 +188,11 @@ if ! "$MISE" exec -- gh auth status --hostname github.com &>/dev/null; then
 fi
 
 
+# Claude Code and Codex tools
+/bin/bash "$DOTFILES/agents.sh" \
+  || echo "Agent tools setup did not complete. Run $DOTFILES/agents.sh later."
+
+
 # App Store apps (last, because they are slow and need an App Store account)
 if ! brew bundle check --no-upgrade --file="$DOTFILES/Brewfile.appstore" &>/dev/null; then
   open -a "App Store" || true

@@ -12,7 +12,8 @@ It is safe to re-run. It pauses when it needs you to:
 2. Name the computer
 3. Sign in to 1Password and turn on its SSH agent
 4. Sign in to GitHub
-5. Sign in to the App Store, to install Xcode
+5. Sign in to Datadog, Sentry and Slack, for Claude Code and Codex
+6. Sign in to the App Store, to install Xcode
 
 ## Linking:
 
@@ -37,6 +38,34 @@ stay out of the repo:
 
 ```bash
 ~/Workspace/lvieirajr/dotfiles/macos.sh
+```
+
+## Claude Code and Codex:
+
+`setup.sh` also runs `agents.sh`, which connects both agents to these tools. T3 Code uses the same settings.
+Run it again whenever one of them is signed out:
+
+```bash
+~/Workspace/lvieirajr/dotfiles/agents.sh
+```
+
+| Tool       | Connection                  | Access              |
+|------------|-----------------------------|---------------------|
+| GitHub     | `gh`                        | Same as yours       |
+| Slack      | Plugin (MCP) in each agent  | Same as yours       |
+| Sentry     | `sentry` CLI and its MCP    | Read-only sign-in   |
+| Datadog    | `pup` CLI and its skills    | Read-only sign-in   |
+| AWS        | `aws`                       | Same as the profile |
+| Kubernetes | `kubectl`                   | Same as the context |
+
+Both agents read their instructions from `.agents/AGENTS.md`, which `link.sh` links to `~/.claude/CLAUDE.md` and
+`~/.codex/AGENTS.md`.
+
+AWS accounts and EKS clusters are different on each machine, so add them by hand:
+
+```bash
+aws configure sso --profile <name>
+aws eks update-kubeconfig --profile <name> --name <cluster> --alias <name>
 ```
 
 ## Raycast:

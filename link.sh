@@ -21,9 +21,10 @@ FILES=(
 )
 
 
+# link <file in the repo> [path in $HOME, when it is different]
 link() {
-  local file="$1"
-  local source="$DOTFILES/$file"
+  local file="${2:-$1}"
+  local source="$DOTFILES/$1"
   local target="$HOME/$file"
 
   if [[ ! -f "$source" ]]; then
@@ -74,6 +75,10 @@ fi
 for file in "${FILES[@]}"; do
   link "$file"
 done
+
+# Claude Code and Codex share one file, but each reads it from its own path
+link .agents/AGENTS.md .claude/CLAUDE.md
+link .agents/AGENTS.md .codex/AGENTS.md
 
 merge_known_hosts
 

@@ -1,10 +1,12 @@
 [tools]
+"aqua:DataDog/pup" = "latest"
 aws-cli = "latest"
 bun = "latest"
 gh = "latest"
 k9s = "latest"
 kubectl = "latest"
 node = "lts"
+"npm:sentry" = "latest"
 python = "3.15"
 usage = "latest"
 uv = "latest"
@@ -12,6 +14,8 @@ uv = "latest"
 # Tab completions. Only for tools Mise can't already complete on its own.
 [completions]
 bun = { run = "bun completions", env = { SHELL = "zsh" }, shells = ["zsh"] }
+pup = { run = "pup completions zsh", shells = ["zsh"] }
+sentry = { run = "sentry cli completion zsh", shells = ["zsh"] }
 
 [settings]
 activate_aggressive = true
