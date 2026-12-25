@@ -57,7 +57,7 @@ defaults write com.apple.dock wvous-bl-corner -int 1
 defaults write com.apple.dock wvous-br-corner -int 1
 
 
-# Window tiling (Rectangle does this)
+# Window tiling (Raycast does this)
 defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
 defaults write com.apple.WindowManager EnableTilingOptionAccelerator -bool false
 defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
