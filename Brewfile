@@ -1,7 +1,6 @@
 # Brews
 brew "diff-so-fancy"
 brew "git"
-brew "gnupg"
 brew "mas"
 brew "zsh-autosuggestions"
 brew "zsh-completions"

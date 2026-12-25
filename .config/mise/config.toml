@@ -22,7 +22,3 @@ python.uv_venv_auto = "create|source"
 self_update.auto = true
 task.run_auto_install = true
 trusted_config_paths = ["~/.config/mise", "~/Workspace"]
-
-[env]
-UV_COMPILE_BYTECODE = true
-UV_LINK_MODE = "copy"
