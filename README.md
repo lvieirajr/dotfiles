@@ -5,3 +5,20 @@
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/lvieirajr/dotfiles/main/setup.sh)"
 ```
+
+It is safe to re-run. It pauses when it needs you to:
+
+1. Enter your password once, to turn on Touch ID for `sudo`
+2. Name the computer
+3. Sign in to 1Password and turn on its SSH agent
+4. Sign in to GitHub
+5. Sign in to the App Store, to install Xcode
+
+## Linking:
+
+`setup.sh` runs `link.sh`, which symlinks the dotfiles into your home directory, so editing either one edits the repo.
+Existing files are moved to `~/.dotfiles-backup/`. To link again after adding a file to the list in `link.sh`:
+
+```bash
+~/Workspace/lvieirajr/dotfiles/link.sh
+```
