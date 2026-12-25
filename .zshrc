@@ -44,7 +44,7 @@ function afk() {
 
 # Upgrade all Brew and Mise dependencies
 function up() {
-  brew update && brew outdated --greedy && brew upgrade && brew autoremove && brew cleanup && brew doctor && mise up
+  brew update && brew upgrade --greedy && brew autoremove && brew cleanup && mise up && brew doctor
 }
 
 
@@ -54,7 +54,7 @@ function gitup() {
     git checkout "$1"
   fi
 
-  git fetch --all --prune && git remote update --prune && git pull
+  git pull
 }
 
 
