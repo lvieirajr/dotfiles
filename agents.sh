@@ -8,6 +8,7 @@ export PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"
 
 PUP_CONFIG="$HOME/.config/pup/config.yaml"
 SENTRY="$HOME/.local/share/mise/shims/sentry"
+SENTRY_COMPANIES=(datafold sinatra)
 
 
 # Returns 1 when the sign-in is skipped or fails, so the rest of the script still runs
@@ -47,17 +48,25 @@ for skill in dd-pup dd-logs dd-apm dd-monitors; do
 done
 
 
-# Sentry (read-only). Its MCP server runs from the CLI, so both agents share one sign-in.
-if sentry auth status &>/dev/null || sign_in "Sentry" sentry auth login --read-only; then
-  if ! claude mcp get sentry 2>/dev/null | grep -qF "$SENTRY"; then
-    claude mcp remove --scope user sentry &>/dev/null || true
-    claude mcp add --scope user sentry -- "$SENTRY" mcp
+# Sentry (read-only). Each company has its own account, so each gets its own login folder and MCP server.
+# Both agents share the sign-ins.
+for company in "${SENTRY_COMPANIES[@]}"; do
+  server="sentry-$company"
+  config_dir="$HOME/.config/$server"
+
+  if ! SENTRY_CONFIG_DIR="$config_dir" sentry auth status &>/dev/null; then
+    echo "Approve the next sign-in with your $company Sentry account. Switch accounts in the browser first if needed."
+    sign_in "Sentry for $company" env SENTRY_CONFIG_DIR="$config_dir" sentry auth login --read-only || continue
   fi
 
-  if ! codex mcp get sentry 2>/dev/null | grep -qF "$SENTRY"; then
-    codex mcp add sentry -- "$SENTRY" mcp
+  if ! claude mcp get "$server" 2>/dev/null | grep -qF "$SENTRY"; then
+    claude mcp add --scope user "$server" --env SENTRY_CONFIG_DIR="$config_dir" -- "$SENTRY" mcp
   fi
-fi
+
+  if ! codex mcp get "$server" 2>/dev/null | grep -qF "$SENTRY"; then
+    codex mcp add "$server" --env SENTRY_CONFIG_DIR="$config_dir" -- "$SENTRY" mcp
+  fi
+done
 
 
 # Slack. Each agent has its own plugin and sign-in.

@@ -58,6 +58,8 @@ Run it again whenever one of them is signed out:
 | AWS        | `aws`                       | Same as the profile |
 | Kubernetes | `kubectl`                   | Same as the context |
 
+Sentry has one sign-in and one MCP per company. To add a company, add it to `SENTRY_COMPANIES` in `agents.sh`.
+
 Both agents read their instructions from `.agents/AGENTS.md`, which `link.sh` links to `~/.claude/CLAUDE.md` and
 `~/.codex/AGENTS.md`.
 
