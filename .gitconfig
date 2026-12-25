@@ -2,12 +2,10 @@
 	name = Luis Vieira
 	email = lvieira@lvieira.com
 	username = lvieirajr
-	signingkey = <SSH_KEY>
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGtuuUa1UeF0vXftrV9gt9l4FwcWiurouvjIfJMZFDu6
 
 [core]
-	attributesfile = ~/.gitattributes
 	editor = vim
-	excludesfile = ~/.gitignore
 	pager = diff-so-fancy | less --tabs=4 -RFX
 	trustctime = false
 	untrackedCache = true
@@ -61,9 +59,6 @@
 [diff]
 	renames = copies
 	tool = vimdiff
-
-[diff "bin"]
-	texconv = hexdump -v -C
 
 [difftool]
 	prompt = false
