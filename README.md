@@ -23,6 +23,14 @@ Existing files are moved to `~/.dotfiles-backup/`. To link again after adding a 
 ~/Workspace/lvieirajr/dotfiles/link.sh
 ```
 
+## Machine-specific settings:
+
+This repo is public, so keep tokens, work emails and anything else for one machine in these files. They are optional and
+stay out of the repo:
+
+- `~/.zshrc.local`
+- `~/.gitconfig.local`
+
 ## macOS preferences:
 
 `setup.sh` also runs `macos.sh`. Log out and back in after running it.

@@ -49,9 +49,13 @@ function afk() {
 }
 
 
-# Upgrade all Brew and Mise dependencies
+# Upgrade all Brew and Mise dependencies, Oh My Zsh and Powerlevel10k
 function up() {
-  brew update && brew upgrade --greedy && brew autoremove && brew cleanup && mise up && brew doctor
+  brew update && brew upgrade --greedy && brew autoremove && brew cleanup \
+    && mise up \
+    && "$ZSH/tools/upgrade.sh" \
+    && git -C "$ZSH_CUSTOM/themes/powerlevel10k" pull \
+    && brew doctor
 }
 
 
@@ -228,3 +232,7 @@ function work() {
   echo "work: '$target' not found"
   return 1
 }
+
+
+# Settings for this machine only (tokens, work tools). Not in the repo.
+[[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local

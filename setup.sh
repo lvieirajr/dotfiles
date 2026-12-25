@@ -97,7 +97,9 @@ fi
 mkdir -p "$PERSONAL_PROJECTS"
 
 if [ -d "$DOTFILES/.git" ]; then
-  echo "Using existing dotfiles clone."
+  echo "Updating existing dotfiles clone..."
+  git -C "$DOTFILES" pull --ff-only --no-autostash \
+    || echo "Could not update the dotfiles. Continuing with the version in $DOTFILES."
 elif [ -e "$DOTFILES" ]; then
   echo "Error: $DOTFILES exists but is not a Git repository." >&2
   exit 1

@@ -104,3 +104,7 @@
 
 [url "git@github.com:"]
 	pushInsteadOf = https://github.com/
+
+# Settings for this machine only (e.g. a work email). Not in the repo. Keep last so it wins.
+[include]
+	path = ~/.gitconfig.local
