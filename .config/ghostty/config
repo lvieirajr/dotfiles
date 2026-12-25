@@ -1,5 +1,14 @@
 theme = Monokai Remastered
 
+# The default line between splits is almost invisible on this theme
+split-divider-color = #808080
+
+# Make all splits the same size whenever a new one opens
+keybind = super+d=new_split:right
+keybind = chain=equalize_splits
+keybind = super+shift+d=new_split:down
+keybind = chain=equalize_splits
+
 # Always start in the home directory
 working-directory = home
 window-inherit-working-directory = false
