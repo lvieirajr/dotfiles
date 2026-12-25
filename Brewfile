@@ -25,6 +25,3 @@ cask "slack"
 cask "spotify"
 cask "steam"
 cask "zoom"
-
-# App Store
-mas "Xcode", id: 497799835
