@@ -1,7 +1,10 @@
 # Brews
 brew "diff-so-fancy"
+brew "fd"
+brew "fzf"
 brew "git"
 brew "mas"
+brew "ripgrep"
 brew "zsh-autosuggestions"
 brew "zsh-completions"
 brew "zsh-syntax-highlighting"

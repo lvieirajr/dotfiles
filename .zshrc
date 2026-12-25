@@ -11,7 +11,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 # Env vars
 export PATH="$HOME/.local/bin:$PATH"
 export ZSH="$HOME/.oh-my-zsh"
-FPATH="$(brew --prefix)/share/zsh-completions:$FPATH"
+FPATH="$HOMEBREW_PREFIX/share/zsh-completions:$FPATH"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
 
@@ -21,15 +21,22 @@ plugins=(common-aliases macos)
 
 # Oh My Zsh
 source "$ZSH/oh-my-zsh.sh"
+SAVEHIST=50000  # Oh My Zsh saves only 10000
+unalias cp mv rm  # common-aliases makes these ask for confirmation, which hangs scripts and agents
+unalias fd  # common-aliases hides the fd tool behind a find shortcut
 
 
 # Powerlevel10k
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 
+# Fuzzy search (Ctrl+R history, Ctrl+T files, Option+C folders)
+(( $+commands[fzf] )) && source <(fzf --zsh)
+
+
 # Brew zsh plugins
-source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 
 # Mise en place shell environment

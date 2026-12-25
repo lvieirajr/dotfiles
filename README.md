@@ -22,3 +22,11 @@ Existing files are moved to `~/.dotfiles-backup/`. To link again after adding a 
 ```bash
 ~/Workspace/lvieirajr/dotfiles/link.sh
 ```
+
+## macOS preferences:
+
+`setup.sh` also runs `macos.sh`. Log out and back in after running it.
+
+```bash
+~/Workspace/lvieirajr/dotfiles/macos.sh
+```

@@ -8,6 +8,8 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 FILES=(
+  .config/ghostty/config
+  .config/git/allowed_signers
   .config/git/attributes
   .config/git/ignore
   .config/mise/config.toml

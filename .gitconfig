@@ -46,6 +46,7 @@
 
 [gpg "ssh"]
 	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+	allowedSignersFile = ~/.config/git/allowed_signers
 
 [apply]
 	whitespace = fix
@@ -55,8 +56,10 @@
 
 [commit]
 	gpgsign = true
+	verbose = true
 
 [diff]
+	algorithm = histogram
 	renames = copies
 	tool = vimdiff
 
@@ -68,12 +71,16 @@
 	prune = true
 
 [help]
-	autocorrect = 1
+	autocorrect = prompt
 
 [init]
 	defaultBranch = main
 
+[interactive]
+	diffFilter = diff-so-fancy --patch
+
 [merge]
+	conflictStyle = zdiff3
 	log = true
 
 [pull]
@@ -83,3 +90,17 @@
 	autoSetupRemote = true
 	default = simple
 	followTags = true
+
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+[rerere]
+	enabled = true
+
+[tag]
+	sort = version:refname
+
+[url "git@github.com:"]
+	pushInsteadOf = https://github.com/

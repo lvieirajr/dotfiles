@@ -171,6 +171,11 @@ echo "Linking dotfiles..."
 /bin/bash "$DOTFILES/link.sh"
 
 
+# macOS preferences
+echo "Applying macOS preferences..."
+/bin/bash "$DOTFILES/macos.sh"
+
+
 # Mise
 if [ ! -x "$MISE" ]; then
   echo "Installing Mise-en-place..."
@@ -209,4 +214,4 @@ if ! brew bundle check --no-upgrade --file="$DOTFILES/Brewfile.appstore" &>/dev/
 fi
 
 
-echo "Setup complete. Open a new terminal to use the new shell."
+echo "Setup complete. Log out and back in to finish applying the macOS preferences."
