@@ -1,0 +1,14 @@
+theme = Monokai Remastered
+
+# Always start in the home directory
+working-directory = home
+window-inherit-working-directory = false
+tab-inherit-working-directory = false
+split-inherit-working-directory = false
+
+# About 250 MB
+scrollback-limit-bytes = 250000000
+scrollback-compression = true
+
+# Keep remote shells working on servers that do not know Ghostty
+shell-integration-features = ssh-env,ssh-terminfo
