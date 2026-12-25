@@ -16,7 +16,6 @@ FILES=(
   .editorconfig
   .gitconfig
   .hushlogin
-  .p10k.zsh
   .ssh/config
   .zshrc
 )

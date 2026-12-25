@@ -11,7 +11,6 @@ HOMEBREW="/opt/homebrew"
 MISE="$HOME/.local/bin/mise"
 OH_MY_ZSH="$HOME/.oh-my-zsh"
 ONEPASSWORD_AGENT="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-POWERLEVEL10K="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
 SUDO_LOCAL="/etc/pam.d/sudo_local"
 WORKSPACE="$HOME/Workspace"
 PERSONAL_PROJECTS="$WORKSPACE/lvieirajr"
@@ -158,13 +157,6 @@ fi
 if [ ! -d "$OH_MY_ZSH" ]; then
   echo "Installing Oh My Zsh..."
   RUNZSH=no CHSH=no KEEP_ZSHRC=yes /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-fi
-
-
-# Powerlevel10k
-if [ ! -d "$POWERLEVEL10K" ]; then
-  echo "Installing Powerlevel10k..."
-  git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$POWERLEVEL10K"
 fi
 
 

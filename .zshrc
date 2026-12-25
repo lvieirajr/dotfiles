@@ -1,9 +1,3 @@
-# Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-
 # Homebrew shell environment
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
@@ -12,7 +6,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export PATH="$HOME/.local/bin:$PATH"
 export ZSH="$HOME/.oh-my-zsh"
 FPATH="$HOMEBREW_PREFIX/share/zsh-completions:$FPATH"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME=""  # Starship draws the prompt
 
 
 # Zsh plugins
@@ -24,10 +18,6 @@ source "$ZSH/oh-my-zsh.sh"
 SAVEHIST=50000  # Oh My Zsh saves only 10000
 unalias cp mv rm  # common-aliases makes these ask for confirmation, which hangs scripts and agents
 unalias fd  # common-aliases hides the fd tool behind a find shortcut
-
-
-# Powerlevel10k
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 
 # Fuzzy search (Ctrl+R history, Ctrl+T files, Option+C folders)
@@ -43,18 +33,21 @@ source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.z
 eval "$(~/.local/bin/mise activate zsh)"
 
 
+# Prompt
+eval "$(starship init zsh)"
+
+
 # Lock computer and activate ScreenSaver
 function afk() {
   open -a /System/Library/CoreServices/ScreenSaverEngine.app/Contents/MacOS/ScreenSaverEngine
 }
 
 
-# Upgrade all Brew and Mise dependencies, Oh My Zsh and Powerlevel10k
+# Upgrade all Brew and Mise dependencies and Oh My Zsh
 function up() {
   brew update && brew upgrade --greedy && brew autoremove && brew cleanup \
     && mise up \
     && "$ZSH/tools/upgrade.sh" \
-    && git -C "$ZSH_CUSTOM/themes/powerlevel10k" pull \
     && brew doctor
 }
 
